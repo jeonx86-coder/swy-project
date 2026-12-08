@@ -74,5 +74,34 @@
    "desc": "Marta가 직접 그린 그림으로 만든 엽서입니다. (임시 설명)",
    "new": false
   }
+ ],
+ "banners": [
+  {
+   "title": "그림 한 장이\n일상이 되는 곳",
+   "sub": "Marta가 직접 그린 스티커·엽서",
+   "color": "#F6C85F",
+   "color2": "#F4A27A",
+   "link": "#/products",
+   "btn": "상품 보기",
+   "image": ""
+  },
+  {
+   "title": "새로 나왔어요",
+   "sub": "캐릭터 스티커팩과 미니 스티커",
+   "color": "#F4A9A0",
+   "color2": "#F7D1B5",
+   "link": "#/products/스티커",
+   "btn": "스티커 보기",
+   "image": ""
+  },
+  {
+   "title": "마음을 전하는\n엽서 한 장",
+   "sub": "손으로 쓰고 싶어지는 엽서 세트",
+   "color": "#A9C7E8",
+   "color2": "#CFE3D0",
+   "link": "#/products/엽서",
+   "btn": "엽서 보기",
+   "image": ""
+  }
  ]
 }
