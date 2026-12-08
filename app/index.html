@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1F2A44"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><title>SWY Project</title>
+<style>
+:root{--cream:#FBF6EC;--navy:#1F2A44;--sun:#F2B33D;--gray:#6B7186}
+*{box-sizing:border-box;margin:0}
+body{background:var(--cream);font-family:-apple-system,"Noto Sans KR",sans-serif;color:var(--navy);max-width:520px;margin:auto;min-height:100vh;padding-bottom:70px}
+header{display:flex;align-items:center;gap:8px;padding:14px 16px;font-weight:800;font-size:18px;position:sticky;top:0;background:var(--cream);z-index:2}
+header img{width:30px;height:30px;border-radius:8px}
+main{padding:0 16px}
+.hero{background:var(--sun);border-radius:20px;padding:22px 18px;margin:6px 0 16px}
+.hero h2{font-size:22px;line-height:1.3}.hero p{font-size:13px;margin-top:6px}
+.btn{display:inline-block;margin-top:12px;background:var(--navy);color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700;text-decoration:none;border:0}
+.btn.n{background:#03C75A}
+h3{font-size:16px;margin:14px 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff;border-radius:16px;padding:8px;font-size:13px;cursor:pointer;position:relative}
+.card img{width:100%;border-radius:12px;display:block;margin-bottom:6px}
+.heart{position:absolute;top:12px;right:14px;font-size:22px;color:#E97460}
+.price{font-weight:800}.badge{position:absolute;top:14px;left:14px;background:var(--navy);color:#fff;font-size:10px;padding:2px 8px;border-radius:99px}
+.box{background:#fff;border-radius:16px;padding:14px;font-size:14px;line-height:1.6;margin-bottom:10px}
+.chips{display:flex;gap:8px;margin-bottom:10px}.chip{padding:6px 14px;border-radius:99px;background:#fff;font-size:13px;border:0;color:var(--navy)}.chip.on{background:var(--navy);color:#fff}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;display:flex;background:#fff;border-top:1px solid #e3dccb;padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;text-align:center;padding:12px 0;font-size:12px;color:var(--gray);text-decoration:none}nav a.on{color:var(--navy);font-weight:800}
+.dt img{width:100%;border-radius:16px}.dt h2{margin:10px 0 4px}
+</style></head><body>
+<header><img src="logo.png" alt=""><span id="nm">SWY Project</span></header>
+<main id="v"></main>
+<nav><a href="#/" data-t="">홈</a><a href="#/products" data-t="products">상품</a><a href="#/fav" data-t="fav">찜</a><a href="#/about" data-t="about">작가</a><a href="#/news" data-t="news">소식</a></nav>
+<script>
+let D;const v=document.getElementById('v');
+const FK='swy-fav';const favs=()=>JSON.parse(localStorage.getItem(FK)||'[]');
+function tog(id,e){e&&e.stopPropagation();let f=favs();f=f.includes(id)?f.filter(x=>x!==id):[...f,id];localStorage.setItem(FK,JSON.stringify(f));render(true)}
+const CP=window.Capacitor&&window.Capacitor.Plugins||{};
+async function share(id){const p=D.products.find(x=>x.id===id);const o={title:p.name,text:p.name+' - SWY Project',url:p.url};try{if(CP.Share)await CP.Share.share(o);else if(navigator.share)await navigator.share(o)}catch(e){}}
+async function openUrl(u){if(CP.Browser)await CP.Browser.open({url:u});else location.href=u}
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const card=p=>`<div class="card" onclick="location.hash='#/p/${p.id}'">${p.new?'<span class="badge">NEW</span>':''}<span class="heart" onclick="tog('${p.id}',event)">${favs().includes(p.id)?'♥':'♡'}</span><img src="${p.image}" alt=""><div>${p.name}</div><div class="price">${won(p.price)}</div></div>`;
+function render(keep){
+ const h=location.hash.replace('#/','').split('/'),t=h[0];
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===(t==='p'?'products':t)));
+ if(!keep)scrollTo(0,0);const s=D.store;
+ if(t===''){v.innerHTML=`<div class="hero"><h2>${s.tagline}</h2><p>Marta가 직접 그린 스티커·엽서</p><a class="btn" href="#/products">상품 보기</a></div><h3>신상품</h3><div class="grid">${D.products.filter(p=>p.new).map(card).join('')}</div><h3>인기 상품</h3><div class="grid">${D.products.slice(2,6).map(card).join('')}</div><div style="text-align:center;margin:18px 0"><a class="btn n" href="#" onclick="openUrl('${s.storeUrl}');return false">스마트스토어에서 구매</a></div>`}
+ else if(t==='products'){const c=h[1]||'';const cats=['',...new Set(D.products.map(p=>p.category))];
+  v.innerHTML=`<div class="chips">${cats.map(x=>`<a class="chip ${x===c?'on':''}" href="#/products/${x}" style="text-decoration:none">${x||'전체'}</a>`).join('')}</div><div class="grid">${D.products.filter(p=>!c||p.category===c).map(card).join('')}</div>`}
+ else if(t==='p'){const p=D.products.find(x=>x.id===h[1]);if(!p)return location.hash='#/products';
+  v.innerHTML=`<div class="dt"><img src="${p.image}" alt=""><h2>${p.name}</h2><div class="price" style="font-size:18px">${won(p.price)}</div><div class="box" style="margin-top:10px">${p.desc}</div><button class="btn n" onclick="openUrl('${p.url}')">스마트스토어에서 구매</button> <button class="btn" onclick="share('${p.id}')">공유</button> <button class="btn" onclick="tog('${p.id}')">${favs().includes(p.id)?'♥ 찜 해제':'♡ 찜'}</button></div>`}
+ else if(t==='fav'){const l=D.products.filter(p=>favs().includes(p.id));v.innerHTML=`<h3>찜한 상품</h3>`+(l.length?`<div class="grid">${l.map(card).join('')}</div>`:`<div class="box">하트를 눌러 마음에 드는 상품을 모아 보세요.</div>`)}
+ else if(t==='about'){v.innerHTML=`<h3>작가 이야기</h3><div class="box">${D.about}</div>${s.instagram?`<a class="btn" href="${s.instagram}">인스타그램</a>`:''}`}
+ else if(t==='news'){v.innerHTML=`<h3>소식</h3>${pushBtn()}`+D.news.map(n=>`<div class="box"><b>${n.title}</b><div style="color:var(--gray);font-size:12px">${n.date}</div><div style="margin-top:6px">${n.body}</div></div>`).join('')}
+}
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;document.getElementById('nm').textContent=d.store.name;render()});
+async function initPush(){const P=CP.PushNotifications;if(!P)return;try{let r=await P.checkPermissions();if(r.receive==='prompt')r=await P.requestPermissions();if(r.receive!=='granted')return;await P.register();P.addListener('registration',t=>localStorage.setItem('swy-push-token',t.value))}catch(e){}}
+function pushBtn(){return CP.PushNotifications?'<button class="btn" onclick="initPush()">신상품 알림 받기</button>':''}
+addEventListener('hashchange',()=>D&&render());
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>

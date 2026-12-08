@@ -1,0 +1,78 @@
+{
+ "store": {
+  "name": "SWY Project",
+  "tagline": "그림 한 장이 일상이 되는 곳",
+  "storeUrl": "https://smartstore.naver.com/mydayj",
+  "instagram": ""
+ },
+ "about": "Marta가 직접 그린 그림과 캐릭터를 스티커와 엽서로 만듭니다. (소개 문구는 나중에 교체)",
+ "news": [
+  {
+   "date": "2026-12-08",
+   "title": "SWY Project 앱 오픈 준비 중",
+   "body": "곧 첫 상품이 올라와요."
+  }
+ ],
+ "products": [
+  {
+   "id": "s1",
+   "name": "캐릭터 스티커팩",
+   "category": "스티커",
+   "price": 3000,
+   "image": "img/s1.svg",
+   "url": "https://smartstore.naver.com/mydayj",
+   "desc": "Marta가 직접 그린 그림으로 만든 스티커입니다. (임시 설명)",
+   "new": true
+  },
+  {
+   "id": "s2",
+   "name": "미니 스티커 낱장",
+   "category": "스티커",
+   "price": 1500,
+   "image": "img/s2.svg",
+   "url": "https://smartstore.naver.com/mydayj",
+   "desc": "Marta가 직접 그린 그림으로 만든 스티커입니다. (임시 설명)",
+   "new": true
+  },
+  {
+   "id": "p1",
+   "name": "엽서 세트 (5장)",
+   "category": "엽서",
+   "price": 5000,
+   "image": "img/p1.svg",
+   "url": "https://smartstore.naver.com/mydayj",
+   "desc": "Marta가 직접 그린 그림으로 만든 엽서입니다. (임시 설명)",
+   "new": false
+  },
+  {
+   "id": "p2",
+   "name": "엽서 낱장",
+   "category": "엽서",
+   "price": 1200,
+   "image": "img/p2.svg",
+   "url": "https://smartstore.naver.com/mydayj",
+   "desc": "Marta가 직접 그린 그림으로 만든 엽서입니다. (임시 설명)",
+   "new": false
+  },
+  {
+   "id": "s3",
+   "name": "투명 스티커팩",
+   "category": "스티커",
+   "price": 3500,
+   "image": "img/s3.svg",
+   "url": "https://smartstore.naver.com/mydayj",
+   "desc": "Marta가 직접 그린 그림으로 만든 스티커입니다. (임시 설명)",
+   "new": false
+  },
+  {
+   "id": "p3",
+   "name": "미니 카드 세트",
+   "category": "엽서",
+   "price": 4000,
+   "image": "img/p3.svg",
+   "url": "https://smartstore.naver.com/mydayj",
+   "desc": "Marta가 직접 그린 그림으로 만든 엽서입니다. (임시 설명)",
+   "new": false
+  }
+ ]
+}
