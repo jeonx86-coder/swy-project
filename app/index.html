@@ -74,5 +74,5 @@ fetch('data.json').then(r=>r.json()).then(d=>{D=d;document.getElementById('nm').
 async function initPush(){const P=CP.PushNotifications;if(!P)return;try{let r=await P.checkPermissions();if(r.receive==='prompt')r=await P.requestPermissions();if(r.receive!=='granted')return;await P.register();P.addListener('registration',t=>localStorage.setItem('swy-push-token',t.value))}catch(e){}}
 function pushBtn(){return CP.PushNotifications?'<button class="btn" onclick="initPush()">신상품 알림 받기</button>':''}
 addEventListener('hashchange',()=>D&&render());
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 </script></body></html>
