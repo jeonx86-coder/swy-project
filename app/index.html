@@ -57,6 +57,7 @@ h3::after{content:"";flex:1;height:0;border-top:3px dotted #1f2a4433}
 .banner2 b{font-family:var(--hand);font-size:26px;display:block}
 nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:496px;display:flex;background:#fffdf7ee;backdrop-filter:blur(10px);border-radius:26px;box-shadow:0 8px 24px #1f2a4430;padding:4px 6px calc(4px + env(safe-area-inset-bottom));z-index:5}
 nav a{flex:1;text-align:center;padding:10px 0;font-size:13px;color:var(--gray);text-decoration:none;border-radius:20px;transition:.2s;font-family:var(--hand);font-weight:700;font-size:17px}nav a.on{color:#fff;background:var(--navy)}
+.about .ph{width:100%;max-height:420px;object-fit:cover;object-position:center 30%;border-radius:22px;border:6px solid var(--paper);box-shadow:0 12px 28px #1f2a4426;margin-bottom:16px;transform:rotate(-1deg)}
 footer{display:none}
 /* reveal */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
@@ -75,7 +76,7 @@ h3{font-size:38px;margin:40px 0 18px}
 .card{font-size:16px;padding:12px}
 .dt{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;max-width:940px;margin:auto}
 .dt img{grid-row:1/6}.dt h2{font-size:44px;margin-top:0}.dt .box{margin-top:0!important}
-.box{font-size:17px}
+.box{font-size:17px}.about{display:grid;grid-template-columns:340px 1fr;gap:36px;align-items:start}.about .ph{max-height:none;margin:0}
 footer{display:block;position:relative;z-index:1;text-align:center;color:var(--gray);font-size:14px;padding:34px;border-top:3px dotted #1f2a4426}
 }
 </style></head><body>
@@ -107,7 +108,7 @@ function render(keep){
  else if(t==='p'){const p=D.products.find(x=>x.id===h[1]);if(!p)return location.hash='#/products';
   v.innerHTML=`<div class="dt"><img src="${p.image}" alt="${p.name}"><h2>${p.name}</h2><div class="price" style="font-size:26px">${won(p.price)}</div><div class="box" style="margin-top:10px">${p.desc}</div><div class="acts"><button class="btn n" onclick="openUrl('${p.url}')">스마트스토어에서 구매</button><button class="btn" onclick="share('${p.id}')">공유</button><button class="btn" onclick="tog('${p.id}')">${favs().includes(p.id)?'찜 해제':'찜하기'}</button></div></div>`}
  else if(t==='fav'){const l=D.products.filter(p=>favs().includes(p.id));v.innerHTML=`<h3>찜한 상품</h3>`+(l.length?`<div class="grid">${l.map(card).join('')}</div>`:`<div class="box">하트를 눌러 마음에 드는 상품을 모아 보세요.</div>`)}
- else if(t==='about'){v.innerHTML=`<h3>작가 이야기</h3><div class="box rv">${D.about}</div>${s.instagram?`<a class="btn" href="${s.instagram}">인스타그램</a>`:''}`}
+ else if(t==='about'){v.innerHTML=`<h3>작가 이야기</h3><div class="about">${D.artistPhoto?`<img class="ph rv" src="${D.artistPhoto}" alt="작가 Marta">`:''}<div class="box rv">${D.about}</div></div>${s.instagram?`<a class="btn" href="${s.instagram}">인스타그램</a>`:''}`}
  else if(t==='news'){v.innerHTML=`<h3>소식</h3>${pushBtn()}`+D.news.map(n=>`<div class="box rv"><b>${n.title}</b><div style="color:var(--gray);font-size:13px">${n.date}</div><div style="margin-top:6px">${n.body}</div></div>`).join('')}
  reveal()
 }
