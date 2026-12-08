@@ -64,6 +64,38 @@ footer{display:block;position:relative;z-index:1;text-align:center;color:var(--g
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
 .card.rv.in{transform:rotate(var(--r,0deg))}
 
+/* calm editorial unify */
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");background-color:#F8F2E6}
+header{background:#F8F2E6ee;border-bottom:1px solid #e6dcc6;font-size:24px}
+header img{box-shadow:none;border-radius:8px}
+.slider{border-radius:14px;box-shadow:0 10px 24px #3a2d1a14;border:1px solid #e6dcc6}
+.slide{min-height:230px}
+.art{width:30%;max-width:116px;aspect-ratio:3/4;display:flex}
+.art img{height:100%;object-fit:cover}
+.art .mat{flex:1;border:1px solid #e3d9c2;background:#f6f0e3}
+.dots i{background:#1f2a4433;height:6px}.dots i.on{background:var(--navy)}
+.btn{background:transparent;color:var(--navy);border:1.5px solid var(--navy);box-shadow:none;padding:9px 20px;font-size:14px;transition:.2s}
+.btn:active{transform:none;opacity:.7}.btn:hover{background:var(--navy);color:#fff;transform:none}
+.btn.n{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:none}.btn.n:hover{background:#101a30}
+h3{font-size:26px;margin:26px 0 12px}
+h3::after{border-top:1px solid #1f2a4426}
+.card{background:var(--paper);border:1px solid #e6dcc6;border-radius:10px;padding:8px 8px 12px;box-shadow:0 2px 0 #fff inset,0 6px 16px #3a2d1a0f;transform:none}
+.card:nth-child(odd),.card:nth-child(even){--r:0deg}
+.card::before{display:none}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 24px #3a2d1a1c}
+.card img{border-radius:4px}
+.card .nm{font-weight:400;margin-top:2px}
+.price{color:var(--navy);font-size:19px}
+.badge{top:14px;left:14px;background:#fffdf7;color:var(--navy);border:1px solid var(--navy);border-radius:2px;font-size:10px;letter-spacing:.15em;padding:2px 7px;box-shadow:none}
+.heart svg{stroke:var(--navy)}.heart svg[fill="#E97460"]{fill:var(--navy)}.heart{background:#fffdf7d9}
+.box{border:1px solid #e6dcc6;border-radius:10px;box-shadow:none;background:var(--paper)}
+.chip{border:1px solid #cdbf9f;background:transparent;border-radius:2px;padding:6px 14px}.chip.on{background:var(--navy);border-color:var(--navy)}
+.dt img,.about .ph{border:1px solid #e6dcc6;border-radius:3px;padding:8px;background:var(--paper);box-shadow:0 14px 26px #3a2d1a22;transform:none}
+.about .ph{transform:rotate(-1deg)}
+.banner2{background:#EFE6D6;border:1px solid #e6dcc6;border-radius:12px;box-shadow:none}
+nav{background:#fffdf7f2;border:1px solid #e6dcc6;border-radius:12px;box-shadow:0 6px 18px #3a2d1a1a;bottom:10px}
+nav a{border-radius:6px;font-size:16px}nav a.on{background:transparent;color:var(--navy);box-shadow:inset 0 -2px 0 var(--navy);border-radius:0}
+footer{border-top:1px solid #e6dcc6}
 /* motion */
 @keyframes pg{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 main.pg{animation:pg .55s cubic-bezier(.2,.7,.2,1)}
@@ -88,13 +120,13 @@ main.pg{animation:pg .55s cubic-bezier(.2,.7,.2,1)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.squig path{stroke-dashoffset:0}.splash{display:none}}
 @media(min-width:900px){
 body{max-width:none;padding-bottom:0}
-header{padding:16px max(40px,calc(50% - 560px));border-bottom:3px dotted #1f2a4426;font-size:32px}
+header{padding:16px max(40px,calc(50% - 560px));font-size:30px}
 header img{width:44px;height:44px}
-nav{z-index:5;position:fixed;top:0;right:max(40px,calc(50% - 560px));left:auto;bottom:auto;transform:none;width:auto;max-width:none;background:transparent;box-shadow:none;backdrop-filter:none;padding:0;height:76px;align-items:center}
+nav{z-index:5;position:fixed;top:0;right:max(40px,calc(50% - 560px));left:auto;bottom:auto;transform:none;width:auto;max-width:none;background:transparent;border:0;box-shadow:none;backdrop-filter:none;padding:0;height:76px;align-items:center}
 nav a{flex:none;padding:8px 22px;font-size:22px}
 main{max-width:1120px;margin:0 auto;padding:24px 40px 40px;min-height:60vh}
 
-.slide{min-height:420px;padding:56px 90px;gap:40px}.slide h2{font-size:68px}.slide p{font-size:19px}.slide .kick{font-size:13px}.slide .ln{width:70px;margin:20px 0 16px}.art{width:380px;max-width:none;padding:12px}
+.slide{min-height:400px;padding:50px 90px;gap:40px}.slide h2{font-size:68px}.slide p{font-size:19px}.slide .kick{font-size:13px}.slide .ln{width:70px;margin:20px 0 16px}.art{width:230px;max-width:none;padding:12px;aspect-ratio:3/4}
 .btn{font-size:17px;padding:14px 30px}
 h3{font-size:38px;margin:40px 0 18px}
 .grid{grid-template-columns:repeat(4,1fr);gap:28px 22px}
@@ -102,7 +134,7 @@ h3{font-size:38px;margin:40px 0 18px}
 .dt{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;max-width:940px;margin:auto}
 .dt img{grid-row:1/6}.dt h2{font-size:44px;margin-top:0}.dt .box{margin-top:0!important}
 .box{font-size:17px}.about{display:grid;grid-template-columns:340px 1fr;gap:36px;align-items:start}.about .ph{max-height:none;margin:0}
-footer{display:block;position:relative;z-index:1;text-align:center;color:var(--gray);font-size:14px;padding:34px;border-top:3px dotted #1f2a4426}
+footer{font-size:14px;padding:34px}
 }
 </style></head><body>
 <div class="splash" id="sp"><img src="logo.png" alt=""><b>SWY Project</b></div>
@@ -121,14 +153,14 @@ const heart=on=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="${on?'#E9
 const won=n=>n.toLocaleString('ko-KR')+'원';
 const card=p=>`<div class="card rv" onclick="location.hash='#/p/${p.id}'">${p.new?'<span class="badge">NEW</span>':''}<span class="heart" data-h="${p.id}" onclick="tog('${p.id}',event)">${heart(favs().includes(p.id))}</span><img src="${p.image}" alt="${p.name}"><div class="nm">${p.name}</div><div class="price">${won(p.price)}</div></div>`;
 function slider(){const b=D.banners||[];
- return `<div class="slider"><div class="slides" id="sl">${b.map(x=>`<div class="slide" style="background:linear-gradient(135deg,${x.color},${x.color2||x.color})"><div class="tx"><span class="kick">${x.kicker||''}</span><h2>${x.title}</h2><span class="ln"></span><p>${x.sub||''}</p><a class="btn" href="${x.link}">${x.btn||'보기'}</a></div>${x.image?`<div class="art"><img src="${x.image}" alt=""></div>`:''}</div>`).join('')}</div><div class="dots">${b.map((_,i)=>`<i class="${i?'':'on'}" onclick="go(${i})"></i>`).join('')}</div></div>`}
+ return `<div class="slider"><div class="slides" id="sl">${b.map(x=>`<div class="slide" style="background:linear-gradient(135deg,${x.color},${x.color2||x.color})"><div class="tx"><span class="kick">${x.kicker||''}</span><h2>${x.title}</h2><span class="ln"></span><p>${x.sub||''}</p><a class="btn" href="${x.link}">${x.btn||'보기'}</a></div><div class="art">${x.image?`<img src="${x.image}" alt="">`:'<span class="mat"></span>'}</div></div>`).join('')}</div><div class="dots">${b.map((_,i)=>`<i class="${i?'':'on'}" onclick="go(${i})"></i>`).join('')}</div></div>`}
 let cur=0;function go(i){const s=document.getElementById('sl');if(!s)return;const n=s.children.length;cur=(i+n)%n;s.style.transform=`translateX(-${cur*100}%)`;document.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on',k===cur));[...s.children].forEach((c,k)=>c.classList.toggle('act',k===cur));clearInterval(timer);timer=setInterval(()=>go(cur+1),4500)}
 function reveal(){io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)})}
 function render(keep){
  const h=location.hash.replace('#/','').split('/'),t=h[0];clearInterval(timer);
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===(t==='p'?'products':t)));
  if(!keep)scrollTo(0,0);const s=D.store;
- if(t===''){v.innerHTML=slider()+`<h3 class="rv">신상품</h3><div class="grid">${D.products.filter(p=>p.new).map(card).join('')}</div><div class="wave"></div><h3 class="rv">인기 상품</h3><div class="grid">${D.products.slice(2,6).map(card).join('')}</div><div class="banner2 rv"><b>Marta의 그림 이야기</b><div style="margin:6px 0 2px;font-size:14px">한 장 한 장 손으로 그린 따뜻한 그림</div><a class="btn" href="#/about">작가 만나기</a></div><div style="text-align:center;margin:18px 0"><a class="btn n" href="#" onclick="openUrl('${s.storeUrl}');return false">스마트스토어에서 구매</a></div>`;go(0)}
+ if(t===''){v.innerHTML=slider()+`<h3 class="rv">신상품</h3><div class="grid">${D.products.filter(p=>p.new).map(card).join('')}</div><h3 class="rv">인기 상품</h3><div class="grid">${D.products.slice(2,6).map(card).join('')}</div><div class="banner2 rv"><b>Marta의 그림 이야기</b><div style="margin:6px 0 2px;font-size:14px">한 장 한 장 손으로 그린 따뜻한 그림</div><a class="btn" href="#/about">작가 만나기</a></div><div style="text-align:center;margin:18px 0"><a class="btn n" href="#" onclick="openUrl('${s.storeUrl}');return false">스마트스토어에서 구매</a></div>`;go(0)}
  else if(t==='products'){const c=decodeURIComponent(h[1]||'');const cats=['',...new Set(D.products.map(p=>p.category))];
   v.innerHTML=`<h3 class="rv">상품</h3><div class="chips">${cats.map(x=>`<a class="chip ${x===c?'on':''}" href="#/products/${x}">${x||'전체'}</a>`).join('')}</div><div class="grid">${D.products.filter(p=>!c||p.category===c).map(card).join('')}</div>`}
  else if(t==='p'){const p=D.products.find(x=>x.id===h[1]);if(!p)return location.hash='#/products';

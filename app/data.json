@@ -84,7 +84,7 @@
    "color2": "#F7F1E6",
    "link": "#/products",
    "btn": "상품 보기",
-   "image": "img/art1.jpg"
+   "image": ""
   },
   {
    "kicker": "NEW",
@@ -94,7 +94,7 @@
    "color2": "#F8EFE9",
    "link": "#/products/스티커",
    "btn": "스티커 보기",
-   "image": "img/art2.jpg"
+   "image": ""
   },
   {
    "kicker": "POSTCARD",
@@ -104,7 +104,7 @@
    "color2": "#F1F4EC",
    "link": "#/products/엽서",
    "btn": "엽서 보기",
-   "image": "img/art3.jpg"
+   "image": ""
   }
  ],
  "artistPhoto": "img/artist.jpg"
