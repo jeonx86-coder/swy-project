@@ -96,6 +96,25 @@ h3::after{border-top:1px solid #1f2a4426}
 nav{background:#fffdf7f2;border:1px solid #e6dcc6;border-radius:12px;box-shadow:0 6px 18px #3a2d1a1a;bottom:10px}
 nav a{border-radius:6px;font-size:14px}nav a.on{background:transparent;color:var(--navy);box-shadow:inset 0 -2px 0 var(--navy);border-radius:0}
 footer{border-top:1px solid #e6dcc6}
+/* lovely touches */
+.slider{border-radius:26px}
+.slide::before{content:"";position:absolute;left:14px;bottom:14px;width:70px;height:70px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cpath d='M12 70C8 40 30 14 62 20' fill='none' stroke='%23A9C7E8' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='70' cy='24' r='4' fill='none' stroke='%23A9C7E8' stroke-width='3'/%3E%3Cpath d='M20 82l10-6m6 8l4-10' stroke='%23F0A99A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;opacity:.9;pointer-events:none}
+.slide::after{content:"";position:absolute;right:16px;top:14px;width:64px;height:64px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cpath d='M12 70C8 40 30 14 62 20' fill='none' stroke='%23A9C7E8' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='70' cy='24' r='4' fill='none' stroke='%23A9C7E8' stroke-width='3'/%3E%3Cpath d='M20 82l10-6m6 8l4-10' stroke='%23F0A99A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;transform:rotate(180deg);opacity:.7;pointer-events:none}
+.kick{display:inline-block;background:#F6D9D1;color:#B8604F;padding:3px 11px;border-radius:99px;letter-spacing:.2em}
+.btn{border-radius:99px}
+h3::after{height:12px;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16' viewBox='0 0 120 16'%3E%3Cpath d='M2 9C12 1 20 15 30 8S48 2 58 9 76 15 86 8s20-6 32 0' fill='none' stroke='%23F0A99A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center/60px 10px;opacity:.8}
+.card{border-radius:20px;padding:9px 9px 14px}.card img{border-radius:13px}
+.card .nm{margin-top:6px}
+.badge{background:#F6D9D1;color:#B8604F;border:0;border-radius:99px;padding:3px 10px;letter-spacing:.1em}
+.heart{background:#fffdf7;box-shadow:0 2px 6px #3a2d1a1f}.heart svg{stroke:#E58B7A}.heart svg[fill="#E97460"]{fill:#E58B7A}
+.price{color:#C9695A}
+.box{border-radius:20px;border:1.5px dashed #ead9cc;background:#fffaf5}
+.chip{border-radius:99px;border:1px solid #ead9cc;background:#fffaf5;padding:6px 16px}.chip.on{background:#F6D9D1;border-color:#F6D9D1;color:#9c4a3b}
+.banner2{border-radius:22px;background:linear-gradient(135deg,#F6E4DC,#E6EEF6)}
+.dt img,.about .ph{border-radius:18px;padding:8px}
+nav{border-radius:22px}nav a.on{color:#9c4a3b;box-shadow:inset 0 -2px 0 #F0A99A}
+.dots i.on{background:#E58B7A}
+.art{border-radius:8px}.art .mat{border-radius:4px}
 /* motion */
 @keyframes pg{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 main.pg{animation:pg .55s cubic-bezier(.2,.7,.2,1)}
