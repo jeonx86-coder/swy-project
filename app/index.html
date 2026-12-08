@@ -58,7 +58,7 @@ h3::after{content:"";flex:1;height:0;border-top:3px dotted #1f2a4433}
 nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:496px;display:flex;background:#fffdf7ee;backdrop-filter:blur(10px);border-radius:26px;box-shadow:0 8px 24px #1f2a4430;padding:4px 6px calc(4px + env(safe-area-inset-bottom));z-index:5}
 nav a{flex:1;text-align:center;padding:10px 0;font-size:13px;color:var(--gray);text-decoration:none;border-radius:20px;transition:.2s;font-family:var(--hand);font-weight:700;font-size:17px}nav a.on{color:#fff;background:var(--navy)}
 .about .ph{width:100%;max-height:420px;object-fit:cover;object-position:center 30%;border-radius:22px;border:6px solid var(--paper);box-shadow:0 12px 28px #1f2a4426;margin-bottom:16px;transform:rotate(-1deg)}
-footer{display:none}
+footer{display:block;position:relative;z-index:1;text-align:center;color:var(--gray);font-size:12px;padding:20px 16px 14px}footer a{color:var(--gray)}
 /* reveal */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
 .card.rv.in{transform:rotate(var(--r,0deg))}
@@ -82,7 +82,7 @@ footer{display:block;position:relative;z-index:1;text-align:center;color:var(--g
 </style></head><body>
 <header><img src="logo.png" alt=""><span id="nm">SWY Project</span></header>
 <main id="v"></main>
-<footer>© SWY Project · 구매와 결제는 네이버 스마트스토어에서 진행됩니다</footer>
+<footer>© SWY Project · 구매와 결제는 네이버 스마트스토어에서 진행됩니다 · <a href="privacy.html">개인정보처리방침</a></footer>
 <nav><a href="#/" data-t="">홈</a><a href="#/products" data-t="products">상품</a><a href="#/fav" data-t="fav">찜</a><a href="#/about" data-t="about">작가</a><a href="#/news" data-t="news">소식</a></nav>
 <script>
 let D,timer,io;const v=document.getElementById('v');
