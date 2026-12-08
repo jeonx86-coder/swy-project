@@ -77,31 +77,34 @@
  ],
  "banners": [
   {
+   "kicker": "SWY PROJECT",
    "title": "그림 한 장이\n일상이 되는 곳",
-   "sub": "Marta가 직접 그린 스티커·엽서",
-   "color": "#F6C85F",
-   "color2": "#F4A27A",
+   "sub": "Marta가 직접 그린 스티커와 엽서",
+   "color": "#EFE6D6",
+   "color2": "#F7F1E6",
    "link": "#/products",
    "btn": "상품 보기",
-   "image": ""
+   "image": "img/art1.jpg"
   },
   {
-   "title": "새로 나왔어요",
-   "sub": "캐릭터 스티커팩과 미니 스티커",
-   "color": "#F4A9A0",
-   "color2": "#F7D1B5",
+   "kicker": "NEW",
+   "title": "새로 나온\n스티커",
+   "sub": "작은 그림을 일상 곳곳에",
+   "color": "#F0E2DB",
+   "color2": "#F8EFE9",
    "link": "#/products/스티커",
    "btn": "스티커 보기",
-   "image": ""
+   "image": "img/art2.jpg"
   },
   {
+   "kicker": "POSTCARD",
    "title": "마음을 전하는\n엽서 한 장",
-   "sub": "손으로 쓰고 싶어지는 엽서 세트",
-   "color": "#A9C7E8",
-   "color2": "#CFE3D0",
+   "sub": "손으로 쓰고 싶어지는 엽서",
+   "color": "#E3E8DD",
+   "color2": "#F1F4EC",
    "link": "#/products/엽서",
    "btn": "엽서 보기",
-   "image": ""
+   "image": "img/art3.jpg"
   }
  ],
  "artistPhoto": "img/artist.jpg"
