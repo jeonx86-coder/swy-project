@@ -34,8 +34,8 @@ main{padding:0 16px;position:relative;z-index:1}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0c1428}
 .btn.n{background:#03C75A;box-shadow:0 5px 0 #028a3e}
 /* section titles */
-h3{font-family:var(--hand);font-size:28px;margin:22px 0 12px;display:flex;align-items:center;gap:8px}
-h3::after{content:"";flex:1;height:0;border-top:3px dotted #1f2a4433}
+h3{font-family:var(--hand);font-size:28px;margin:22px 0 12px;display:flex;align-items:center;gap:8px;position:relative}
+h3::after{content:"";flex:1;height:0;border-top:3px dotted #1f2a4433;transform-origin:left;transform:scaleX(0);transition:transform 1s .2s}h3.in::after{transform:scaleX(1)}
 .wave{height:22px;margin:22px -16px 0;background:radial-gradient(circle at 10px -4px,transparent 12px,#FFF1CC 13px) repeat-x;background-size:20px 22px;opacity:.9}
 /* cards */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
@@ -62,6 +62,28 @@ footer{display:block;position:relative;z-index:1;text-align:center;color:var(--g
 /* reveal */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
 .card.rv.in{transform:rotate(var(--r,0deg))}
+
+/* motion */
+@keyframes pg{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+main.pg{animation:pg .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{30%{transform:scale(1.5)}60%{transform:scale(.9)}100%{transform:scale(1)}}
+.heart.pop svg{animation:pop .45s ease}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.slide.act h2{animation:up .8s .1s both cubic-bezier(.2,.7,.2,1)}.slide.act p{animation:up .8s .25s both cubic-bezier(.2,.7,.2,1)}.slide.act .btn{animation:up .8s .4s both cubic-bezier(.2,.7,.2,1)}
+.slide .blob,.slide .blob2,.slide .star{will-change:transform}
+.squig{display:block;width:90px;height:10px;margin:-6px 0 6px 2px;overflow:visible}
+.squig path{fill:none;stroke:#E97460;stroke-width:3;stroke-linecap:round;stroke-dasharray:140;stroke-dashoffset:140}
+.in .squig path,.squig.in path{animation:draw 1.1s .2s forwards ease-out}
+@keyframes draw{to{stroke-dashoffset:0}}
+.splash{position:fixed;inset:0;z-index:50;background:#FBF4E6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .6s .9s,visibility 0s 1.5s}
+.splash.off{opacity:0;visibility:hidden}
+.splash img{width:96px;height:96px;border-radius:26px;box-shadow:0 12px 30px #1f2a4430;animation:sp 1s cubic-bezier(.2,.9,.3,1.3) both}
+.splash b{font-family:var(--hand);font-size:34px;animation:up .8s .35s both}
+@keyframes sp{from{opacity:0;transform:scale(.5) rotate(-12deg)}to{opacity:1;transform:none}}
+.card{will-change:transform}.card:active{transform:scale(.97) rotate(0)}
+.card.tilt{transition:transform .08s linear,box-shadow .3s}
+.btn:hover{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.squig path{stroke-dashoffset:0}.splash{display:none}}
 @media(min-width:900px){
 body{max-width:none;padding-bottom:0}
 header{padding:16px max(40px,calc(50% - 560px));border-bottom:3px dotted #1f2a4426;font-size:32px}
@@ -80,6 +102,7 @@ h3{font-size:38px;margin:40px 0 18px}
 footer{display:block;position:relative;z-index:1;text-align:center;color:var(--gray);font-size:14px;padding:34px;border-top:3px dotted #1f2a4426}
 }
 </style></head><body>
+<div class="splash" id="sp"><img src="logo.png" alt=""><b>SWY Project</b></div>
 <header><img src="logo.png" alt=""><span id="nm">SWY Project</span></header>
 <main id="v"></main>
 <footer>© SWY Project · 구매와 결제는 네이버 스마트스토어에서 진행됩니다 · <a href="privacy.html">개인정보처리방침</a></footer>
@@ -87,31 +110,35 @@ footer{display:block;position:relative;z-index:1;text-align:center;color:var(--g
 <script>
 let D,timer,io;const v=document.getElementById('v');
 const FK='swy-fav';const favs=()=>JSON.parse(localStorage.getItem(FK)||'[]');
-function tog(id,e){e&&e.stopPropagation();let f=favs();f=f.includes(id)?f.filter(x=>x!==id):[...f,id];localStorage.setItem(FK,JSON.stringify(f));render(true)}
+function tog(id,e){e&&e.stopPropagation();window._pop=id;let f=favs();f=f.includes(id)?f.filter(x=>x!==id):[...f,id];localStorage.setItem(FK,JSON.stringify(f));render(true)}
 const CP=window.Capacitor&&window.Capacitor.Plugins||{};
 async function share(id){const p=D.products.find(x=>x.id===id);const o={title:p.name,text:p.name+' - SWY Project',url:p.url};try{if(CP.Share)await CP.Share.share(o);else if(navigator.share)await navigator.share(o)}catch(e){}}
 async function openUrl(u){if(CP.Browser)await CP.Browser.open({url:u});else location.href=u}
 const heart=on=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="${on?'#E97460':'none'}" stroke="#E97460" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg>`;
 const won=n=>n.toLocaleString('ko-KR')+'원';
-const card=p=>`<div class="card rv" onclick="location.hash='#/p/${p.id}'">${p.new?'<span class="badge">NEW</span>':''}<span class="heart" onclick="tog('${p.id}',event)">${heart(favs().includes(p.id))}</span><img src="${p.image}" alt="${p.name}"><div class="nm">${p.name}</div><div class="price">${won(p.price)}</div></div>`;
+const card=p=>`<div class="card rv" onclick="location.hash='#/p/${p.id}'">${p.new?'<span class="badge">NEW</span>':''}<span class="heart" data-h="${p.id}" onclick="tog('${p.id}',event)">${heart(favs().includes(p.id))}</span><img src="${p.image}" alt="${p.name}"><div class="nm">${p.name}</div><div class="price">${won(p.price)}</div></div>`;
 function slider(){const b=D.banners||[{title:D.store.tagline,sub:'',color:'#F6C85F',color2:'#F4A27A',link:'#/products',btn:'상품 보기'}];
  return `<div class="slider"><div class="slides" id="sl">${b.map(x=>`<div class="slide" style="background:linear-gradient(135deg,${x.color},${x.color2||x.color})"><div class="blob"></div><div class="blob2"></div><svg class="star" viewBox="0 0 40 40" width="44" height="44" fill="none" stroke="#1F2A44" stroke-width="1.8" stroke-linecap="round"><path d="M20 4v32M4 20h32M9 9l22 22M31 9L9 31" opacity=".55"/></svg>${x.image?`<img src="${x.image}" alt="">`:''}<h2>${x.title}</h2><p>${x.sub||''}</p><a class="btn" href="${x.link}">${x.btn||'보기'}</a></div>`).join('')}</div><div class="dots">${b.map((_,i)=>`<i class="${i?'':'on'}" onclick="go(${i})"></i>`).join('')}</div></div>`}
-let cur=0;function go(i){const s=document.getElementById('sl');if(!s)return;const n=s.children.length;cur=(i+n)%n;s.style.transform=`translateX(-${cur*100}%)`;document.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on',k===cur));clearInterval(timer);timer=setInterval(()=>go(cur+1),4500)}
+let cur=0;function go(i){const s=document.getElementById('sl');if(!s)return;const n=s.children.length;cur=(i+n)%n;s.style.transform=`translateX(-${cur*100}%)`;document.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on',k===cur));[...s.children].forEach((c,k)=>c.classList.toggle('act',k===cur));clearInterval(timer);timer=setInterval(()=>go(cur+1),4500)}
 function reveal(){io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)})}
 function render(keep){
  const h=location.hash.replace('#/','').split('/'),t=h[0];clearInterval(timer);
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===(t==='p'?'products':t)));
  if(!keep)scrollTo(0,0);const s=D.store;
- if(t===''){v.innerHTML=slider()+`<h3>신상품</h3><div class="grid">${D.products.filter(p=>p.new).map(card).join('')}</div><div class="wave"></div><h3>인기 상품</h3><div class="grid">${D.products.slice(2,6).map(card).join('')}</div><div class="banner2 rv"><b>Marta의 그림 이야기</b><div style="margin:6px 0 2px;font-size:14px">한 장 한 장 손으로 그린 따뜻한 그림</div><a class="btn" href="#/about">작가 만나기</a></div><div style="text-align:center;margin:18px 0"><a class="btn n" href="#" onclick="openUrl('${s.storeUrl}');return false">스마트스토어에서 구매</a></div>`;go(0)}
+ if(t===''){v.innerHTML=slider()+`<h3 class="rv">신상품</h3><div class="grid">${D.products.filter(p=>p.new).map(card).join('')}</div><div class="wave"></div><h3 class="rv">인기 상품</h3><div class="grid">${D.products.slice(2,6).map(card).join('')}</div><div class="banner2 rv"><b>Marta의 그림 이야기</b><div style="margin:6px 0 2px;font-size:14px">한 장 한 장 손으로 그린 따뜻한 그림</div><a class="btn" href="#/about">작가 만나기</a></div><div style="text-align:center;margin:18px 0"><a class="btn n" href="#" onclick="openUrl('${s.storeUrl}');return false">스마트스토어에서 구매</a></div>`;go(0)}
  else if(t==='products'){const c=decodeURIComponent(h[1]||'');const cats=['',...new Set(D.products.map(p=>p.category))];
-  v.innerHTML=`<h3>상품</h3><div class="chips">${cats.map(x=>`<a class="chip ${x===c?'on':''}" href="#/products/${x}">${x||'전체'}</a>`).join('')}</div><div class="grid">${D.products.filter(p=>!c||p.category===c).map(card).join('')}</div>`}
+  v.innerHTML=`<h3 class="rv">상품</h3><div class="chips">${cats.map(x=>`<a class="chip ${x===c?'on':''}" href="#/products/${x}">${x||'전체'}</a>`).join('')}</div><div class="grid">${D.products.filter(p=>!c||p.category===c).map(card).join('')}</div>`}
  else if(t==='p'){const p=D.products.find(x=>x.id===h[1]);if(!p)return location.hash='#/products';
   v.innerHTML=`<div class="dt"><img src="${p.image}" alt="${p.name}"><h2>${p.name}</h2><div class="price" style="font-size:26px">${won(p.price)}</div><div class="box" style="margin-top:10px">${p.desc}</div><div class="acts"><button class="btn n" onclick="openUrl('${p.url}')">스마트스토어에서 구매</button><button class="btn" onclick="share('${p.id}')">공유</button><button class="btn" onclick="tog('${p.id}')">${favs().includes(p.id)?'찜 해제':'찜하기'}</button></div></div>`}
- else if(t==='fav'){const l=D.products.filter(p=>favs().includes(p.id));v.innerHTML=`<h3>찜한 상품</h3>`+(l.length?`<div class="grid">${l.map(card).join('')}</div>`:`<div class="box">하트를 눌러 마음에 드는 상품을 모아 보세요.</div>`)}
- else if(t==='about'){v.innerHTML=`<h3>작가 이야기</h3><div class="about">${D.artistPhoto?`<img class="ph rv" src="${D.artistPhoto}" alt="작가 Marta">`:''}<div class="box rv">${D.about}</div></div>${s.instagram?`<a class="btn" href="${s.instagram}">인스타그램</a>`:''}`}
- else if(t==='news'){v.innerHTML=`<h3>소식</h3>${pushBtn()}`+D.news.map(n=>`<div class="box rv"><b>${n.title}</b><div style="color:var(--gray);font-size:13px">${n.date}</div><div style="margin-top:6px">${n.body}</div></div>`).join('')}
- reveal()
+ else if(t==='fav'){const l=D.products.filter(p=>favs().includes(p.id));v.innerHTML=`<h3 class="rv">찜한 상품</h3>`+(l.length?`<div class="grid">${l.map(card).join('')}</div>`:`<div class="box">하트를 눌러 마음에 드는 상품을 모아 보세요.</div>`)}
+ else if(t==='about'){v.innerHTML=`<h3 class="rv">작가 이야기</h3><div class="about">${D.artistPhoto?`<img class="ph rv" src="${D.artistPhoto}" alt="작가 Marta">`:''}<div class="box rv">${D.about}</div></div>${s.instagram?`<a class="btn" href="${s.instagram}">인스타그램</a>`:''}`}
+ else if(t==='news'){v.innerHTML=`<h3 class="rv">소식</h3>${pushBtn()}`+D.news.map(n=>`<div class="box rv"><b>${n.title}</b><div style="color:var(--gray);font-size:13px">${n.date}</div><div style="margin-top:6px">${n.body}</div></div>`).join('')}
+ v.classList.remove('pg');void v.offsetWidth;v.classList.add('pg');reveal();bindTilt();if(window._pop){const e=document.querySelector(`[data-h="${window._pop}"]`);e&&e.classList.add('pop');window._pop=null}
 }
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function bindTilt(){if(RM||!matchMedia('(hover:hover)').matches)return;document.querySelectorAll('.card').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add('tilt');c.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`});c.addEventListener('pointerleave',()=>{c.classList.remove('tilt');c.style.transform=''})})}
+let tk=0;addEventListener('scroll',()=>{if(RM||tk)return;tk=requestAnimationFrame(()=>{tk=0;const y=scrollY;document.querySelectorAll('.slide .blob').forEach(b=>b.style.translate=`0 ${y*.18}px`);document.querySelectorAll('.slide .blob2').forEach(b=>b.style.translate=`0 ${-y*.12}px`)})},{passive:true});
+const sp=document.getElementById('sp');if(sp){if(sessionStorage.getItem('swy-sp')||RM)sp.remove();else{sessionStorage.setItem('swy-sp','1');setTimeout(()=>sp.classList.add('off'),900);setTimeout(()=>sp.remove(),2000)}}
 async function initPush(){const P=CP.PushNotifications;if(!P)return;try{let r=await P.checkPermissions();if(r.receive==='prompt')r=await P.requestPermissions();if(r.receive!=='granted')return;await P.register();P.addListener('registration',t=>localStorage.setItem('swy-push-token',t.value))}catch(e){}}
 function pushBtn(){return CP.PushNotifications?'<button class="btn" onclick="initPush()">신상품 알림 받기</button>':''}
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;document.getElementById('nm').textContent=d.store.name;render()});
