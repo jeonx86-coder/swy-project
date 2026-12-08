@@ -11,9 +11,7 @@ html{scroll-behavior:smooth}
 body{font-family:var(--body);color:var(--navy);max-width:520px;margin:auto;min-height:100vh;padding-bottom:78px;position:relative;overflow-x:hidden;
  background-color:var(--cream);
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(circle at 15% 8%,#FFF1CC 0,transparent 40%),radial-gradient(circle at 90% 30%,#FDE3DC 0,transparent 35%)}
-.deco{position:fixed;pointer-events:none;z-index:0;opacity:.55}
-.d1{top:90px;left:-14px;font-size:34px;animation:fl 6s ease-in-out infinite}.d2{top:210px;right:6px;font-size:26px;animation:fl 7s ease-in-out infinite .8s}.d3{bottom:140px;left:10px;font-size:28px;animation:fl 8s ease-in-out infinite 1.6s}.d4{bottom:240px;right:14px;font-size:30px;animation:fl 5.5s ease-in-out infinite .4s}
-@keyframes fl{50%{transform:translateY(-14px) rotate(8deg)}}
+@keyframes fl{50%{transform:translateY(-10px) rotate(6deg)}}
 header{display:flex;align-items:center;gap:10px;padding:14px 18px;font-family:var(--hand);font-weight:700;font-size:26px;position:sticky;top:0;background:#FBF4E6ee;backdrop-filter:blur(8px);z-index:3}
 header img{width:34px;height:34px;border-radius:10px;box-shadow:0 3px 8px #1f2a4426}
 main{padding:0 16px;position:relative;z-index:1}
@@ -26,7 +24,8 @@ main{padding:0 16px;position:relative;z-index:1}
 .slide .btn{align-self:flex-start;position:relative;z-index:1}
 .slide .blob{position:absolute;right:-40px;top:-30px;width:190px;height:190px;border-radius:58% 42% 55% 45%;background:#ffffff55;animation:morph 9s ease-in-out infinite}
 .slide .blob2{position:absolute;right:30px;bottom:-50px;width:120px;height:120px;border-radius:50%;background:#ffffff40}
-.slide .star{position:absolute;right:26px;top:36px;font-size:42px;animation:fl 5s ease-in-out infinite}
+.slide .star{position:absolute;right:30px;top:40px;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .slide>img{position:absolute;right:0;bottom:0;height:100%;opacity:.95}
 @keyframes morph{50%{border-radius:40% 60% 45% 55%;transform:rotate(25deg)}}
 .dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:7px;z-index:2}
@@ -49,7 +48,7 @@ h3::after{content:"";flex:1;height:0;border-top:3px dotted #1f2a4433}
 .card .nm{font-weight:700}
 .price{font-family:var(--hand);font-weight:700;font-size:20px;color:var(--coral)}
 .badge{position:absolute;top:16px;left:-4px;background:var(--coral);color:#fff;font-size:11px;padding:3px 12px 3px 10px;border-radius:0 99px 99px 0;z-index:3;box-shadow:0 3px 6px #0003}
-.heart{position:absolute;top:14px;right:16px;font-size:24px;color:var(--coral);z-index:3;transition:.2s;text-shadow:0 1px 4px #fff}.heart:active{transform:scale(1.4)}
+.heart{position:absolute;top:14px;right:16px;line-height:0;background:#fffdf7cc;border-radius:50%;padding:5px;color:var(--coral);z-index:3;transition:.2s;text-shadow:0 1px 4px #fff}.heart:active{transform:scale(1.4)}
 .box{background:var(--paper);border-radius:20px;padding:16px;font-size:15px;line-height:1.7;margin-bottom:12px;box-shadow:0 8px 20px #1f2a4414;border:2px dashed #E9D9B8}
 .chips{display:flex;gap:8px;margin:6px 0 16px;flex-wrap:wrap}.chip{padding:7px 16px;border-radius:99px;background:var(--paper);font-size:14px;border:2px solid #E9D9B8;color:var(--navy);text-decoration:none;transition:.2s}.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .dt img{width:100%;border-radius:22px;box-shadow:0 12px 28px #1f2a4426;border:6px solid var(--paper)}.dt h2{font-family:var(--hand);font-size:32px;margin:14px 0 2px}
@@ -69,7 +68,7 @@ header img{width:44px;height:44px}
 nav{z-index:5;position:fixed;top:0;right:max(40px,calc(50% - 560px));left:auto;bottom:auto;transform:none;width:auto;max-width:none;background:transparent;box-shadow:none;backdrop-filter:none;padding:0;height:76px;align-items:center}
 nav a{flex:none;padding:8px 22px;font-size:22px}
 main{max-width:1120px;margin:0 auto;padding:24px 40px 40px;min-height:60vh}
-.slide{min-height:400px;padding:60px 70px}.slide h2{font-size:72px}.slide p{font-size:20px}.slide .blob{width:420px;height:420px}.slide .star{font-size:80px;right:90px;top:70px}
+.slide{min-height:400px;padding:60px 70px}.slide h2{font-size:72px}.slide p{font-size:20px}.slide .blob{width:420px;height:420px}.slide .star{width:84px;height:84px;right:100px;top:80px}
 .btn{font-size:17px;padding:14px 30px}
 h3{font-size:38px;margin:40px 0 18px}
 .grid{grid-template-columns:repeat(4,1fr);gap:28px 22px}
@@ -78,10 +77,8 @@ h3{font-size:38px;margin:40px 0 18px}
 .dt img{grid-row:1/6}.dt h2{font-size:44px;margin-top:0}.dt .box{margin-top:0!important}
 .box{font-size:17px}
 footer{display:block;position:relative;z-index:1;text-align:center;color:var(--gray);font-size:14px;padding:34px;border-top:3px dotted #1f2a4426}
-.deco{opacity:.7}.d1{left:30px}.d2{right:40px}
 }
 </style></head><body>
-<div class="deco d1">✿</div><div class="deco d2">★</div><div class="deco d3">☁</div><div class="deco d4">♡</div>
 <header><img src="logo.png" alt=""><span id="nm">SWY Project</span></header>
 <main id="v"></main>
 <footer>© SWY Project · 구매와 결제는 네이버 스마트스토어에서 진행됩니다</footer>
@@ -93,24 +90,25 @@ function tog(id,e){e&&e.stopPropagation();let f=favs();f=f.includes(id)?f.filter
 const CP=window.Capacitor&&window.Capacitor.Plugins||{};
 async function share(id){const p=D.products.find(x=>x.id===id);const o={title:p.name,text:p.name+' - SWY Project',url:p.url};try{if(CP.Share)await CP.Share.share(o);else if(navigator.share)await navigator.share(o)}catch(e){}}
 async function openUrl(u){if(CP.Browser)await CP.Browser.open({url:u});else location.href=u}
+const heart=on=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="${on?'#E97460':'none'}" stroke="#E97460" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg>`;
 const won=n=>n.toLocaleString('ko-KR')+'원';
-const card=p=>`<div class="card rv" onclick="location.hash='#/p/${p.id}'">${p.new?'<span class="badge">NEW</span>':''}<span class="heart" onclick="tog('${p.id}',event)">${favs().includes(p.id)?'♥':'♡'}</span><img src="${p.image}" alt="${p.name}"><div class="nm">${p.name}</div><div class="price">${won(p.price)}</div></div>`;
+const card=p=>`<div class="card rv" onclick="location.hash='#/p/${p.id}'">${p.new?'<span class="badge">NEW</span>':''}<span class="heart" onclick="tog('${p.id}',event)">${heart(favs().includes(p.id))}</span><img src="${p.image}" alt="${p.name}"><div class="nm">${p.name}</div><div class="price">${won(p.price)}</div></div>`;
 function slider(){const b=D.banners||[{title:D.store.tagline,sub:'',color:'#F6C85F',color2:'#F4A27A',link:'#/products',btn:'상품 보기'}];
- return `<div class="slider"><div class="slides" id="sl">${b.map(x=>`<div class="slide" style="background:linear-gradient(135deg,${x.color},${x.color2||x.color})"><div class="blob"></div><div class="blob2"></div><div class="star">✦</div>${x.image?`<img src="${x.image}" alt="">`:''}<h2>${x.title}</h2><p>${x.sub||''}</p><a class="btn" href="${x.link}">${x.btn||'보기'}</a></div>`).join('')}</div><div class="dots">${b.map((_,i)=>`<i class="${i?'':'on'}" onclick="go(${i})"></i>`).join('')}</div></div>`}
+ return `<div class="slider"><div class="slides" id="sl">${b.map(x=>`<div class="slide" style="background:linear-gradient(135deg,${x.color},${x.color2||x.color})"><div class="blob"></div><div class="blob2"></div><svg class="star" viewBox="0 0 40 40" width="44" height="44" fill="none" stroke="#1F2A44" stroke-width="1.8" stroke-linecap="round"><path d="M20 4v32M4 20h32M9 9l22 22M31 9L9 31" opacity=".55"/></svg>${x.image?`<img src="${x.image}" alt="">`:''}<h2>${x.title}</h2><p>${x.sub||''}</p><a class="btn" href="${x.link}">${x.btn||'보기'}</a></div>`).join('')}</div><div class="dots">${b.map((_,i)=>`<i class="${i?'':'on'}" onclick="go(${i})"></i>`).join('')}</div></div>`}
 let cur=0;function go(i){const s=document.getElementById('sl');if(!s)return;const n=s.children.length;cur=(i+n)%n;s.style.transform=`translateX(-${cur*100}%)`;document.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on',k===cur));clearInterval(timer);timer=setInterval(()=>go(cur+1),4500)}
 function reveal(){io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)})}
 function render(keep){
  const h=location.hash.replace('#/','').split('/'),t=h[0];clearInterval(timer);
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===(t==='p'?'products':t)));
  if(!keep)scrollTo(0,0);const s=D.store;
- if(t===''){v.innerHTML=slider()+`<h3>✨ 신상품</h3><div class="grid">${D.products.filter(p=>p.new).map(card).join('')}</div><div class="wave"></div><h3>💛 인기 상품</h3><div class="grid">${D.products.slice(2,6).map(card).join('')}</div><div class="banner2 rv"><b>Marta의 그림 이야기</b><div style="margin:6px 0 2px;font-size:14px">한 장 한 장 손으로 그린 따뜻한 그림</div><a class="btn" href="#/about">작가 만나기</a></div><div style="text-align:center;margin:18px 0"><a class="btn n" href="#" onclick="openUrl('${s.storeUrl}');return false">스마트스토어에서 구매</a></div>`;go(0)}
+ if(t===''){v.innerHTML=slider()+`<h3>신상품</h3><div class="grid">${D.products.filter(p=>p.new).map(card).join('')}</div><div class="wave"></div><h3>인기 상품</h3><div class="grid">${D.products.slice(2,6).map(card).join('')}</div><div class="banner2 rv"><b>Marta의 그림 이야기</b><div style="margin:6px 0 2px;font-size:14px">한 장 한 장 손으로 그린 따뜻한 그림</div><a class="btn" href="#/about">작가 만나기</a></div><div style="text-align:center;margin:18px 0"><a class="btn n" href="#" onclick="openUrl('${s.storeUrl}');return false">스마트스토어에서 구매</a></div>`;go(0)}
  else if(t==='products'){const c=decodeURIComponent(h[1]||'');const cats=['',...new Set(D.products.map(p=>p.category))];
-  v.innerHTML=`<h3>🎨 상품</h3><div class="chips">${cats.map(x=>`<a class="chip ${x===c?'on':''}" href="#/products/${x}">${x||'전체'}</a>`).join('')}</div><div class="grid">${D.products.filter(p=>!c||p.category===c).map(card).join('')}</div>`}
+  v.innerHTML=`<h3>상품</h3><div class="chips">${cats.map(x=>`<a class="chip ${x===c?'on':''}" href="#/products/${x}">${x||'전체'}</a>`).join('')}</div><div class="grid">${D.products.filter(p=>!c||p.category===c).map(card).join('')}</div>`}
  else if(t==='p'){const p=D.products.find(x=>x.id===h[1]);if(!p)return location.hash='#/products';
-  v.innerHTML=`<div class="dt"><img src="${p.image}" alt="${p.name}"><h2>${p.name}</h2><div class="price" style="font-size:26px">${won(p.price)}</div><div class="box" style="margin-top:10px">${p.desc}</div><div class="acts"><button class="btn n" onclick="openUrl('${p.url}')">스마트스토어에서 구매</button><button class="btn" onclick="share('${p.id}')">공유</button><button class="btn" onclick="tog('${p.id}')">${favs().includes(p.id)?'♥ 찜 해제':'♡ 찜'}</button></div></div>`}
- else if(t==='fav'){const l=D.products.filter(p=>favs().includes(p.id));v.innerHTML=`<h3>💗 찜한 상품</h3>`+(l.length?`<div class="grid">${l.map(card).join('')}</div>`:`<div class="box">하트를 눌러 마음에 드는 상품을 모아 보세요.</div>`)}
- else if(t==='about'){v.innerHTML=`<h3>🖌️ 작가 이야기</h3><div class="box rv">${D.about}</div>${s.instagram?`<a class="btn" href="${s.instagram}">인스타그램</a>`:''}`}
- else if(t==='news'){v.innerHTML=`<h3>📮 소식</h3>${pushBtn()}`+D.news.map(n=>`<div class="box rv"><b>${n.title}</b><div style="color:var(--gray);font-size:13px">${n.date}</div><div style="margin-top:6px">${n.body}</div></div>`).join('')}
+  v.innerHTML=`<div class="dt"><img src="${p.image}" alt="${p.name}"><h2>${p.name}</h2><div class="price" style="font-size:26px">${won(p.price)}</div><div class="box" style="margin-top:10px">${p.desc}</div><div class="acts"><button class="btn n" onclick="openUrl('${p.url}')">스마트스토어에서 구매</button><button class="btn" onclick="share('${p.id}')">공유</button><button class="btn" onclick="tog('${p.id}')">${favs().includes(p.id)?'찜 해제':'찜하기'}</button></div></div>`}
+ else if(t==='fav'){const l=D.products.filter(p=>favs().includes(p.id));v.innerHTML=`<h3>찜한 상품</h3>`+(l.length?`<div class="grid">${l.map(card).join('')}</div>`:`<div class="box">하트를 눌러 마음에 드는 상품을 모아 보세요.</div>`)}
+ else if(t==='about'){v.innerHTML=`<h3>작가 이야기</h3><div class="box rv">${D.about}</div>${s.instagram?`<a class="btn" href="${s.instagram}">인스타그램</a>`:''}`}
+ else if(t==='news'){v.innerHTML=`<h3>소식</h3>${pushBtn()}`+D.news.map(n=>`<div class="box rv"><b>${n.title}</b><div style="color:var(--gray);font-size:13px">${n.date}</div><div style="margin-top:6px">${n.body}</div></div>`).join('')}
  reveal()
 }
 async function initPush(){const P=CP.PushNotifications;if(!P)return;try{let r=await P.checkPermissions();if(r.receive==='prompt')r=await P.requestPermissions();if(r.receive!=='granted')return;await P.register();P.addListener('registration',t=>localStorage.setItem('swy-push-token',t.value))}catch(e){}}
